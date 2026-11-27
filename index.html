@@ -189,6 +189,59 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .kin-card { width: 100%; }
 .kin-card .kin-av { width: 70px; height: 70px; cursor: default; }
 @media (max-width: 380px) { h1 { font-size: 1rem; } header .pill { padding: 6px 8px; font-size: .74rem; } header .tools { gap: 5px; } }
+.menu-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.act {
+  display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer;
+  padding: 8px 4px; border-radius: 12px; background: var(--mat-hi); border: 1px solid var(--steel);
+  color: var(--chalk); font: 700 .86rem/1.3 var(--body); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25);
+}
+.act small { color: var(--accent); font-weight: 700; font-size: .68rem; font-variant-numeric: tabular-nums; }
+.wd-prev { width: 140px; height: 140px; border-radius: 18px; background: var(--mat); overflow: hidden; flex: none; }
+.wd-prev svg { width: 100%; height: 100%; display: block; }
+.wd-tabs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.wd-tab { font: 700 .76rem var(--body); color: var(--chalk-dim); background: var(--mat); border: 1px solid var(--mat-line); border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+.wd-tab.on { color: var(--floor); background: var(--accent); border-color: var(--accent); }
+.wd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.wd-item { display: flex; flex-direction: column; gap: 2px; align-items: center; padding: 7px 3px; border-radius: 10px; background: var(--mat); border: 1px solid var(--mat-line); color: var(--chalk); font: 700 .72rem/1.25 var(--body); cursor: pointer; }
+.wd-item .wp { font-size: .64rem; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.wd-item.own .wp { color: var(--chalk-dim); }
+.wd-item.eq .wp { color: var(--good); }
+.wd-item.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--steel-d); }
+.ach-sum { font-family: var(--display); font-size: 1rem; color: var(--accent); }
+.ach-list { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; }
+.ach { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--mat); border: 1px solid var(--mat-line); color: var(--chalk); font: inherit; text-align: left; }
+.ach b { font-size: .86rem; }
+.ach small { grid-column: 1 / -1; color: var(--chalk-dim); font-size: .7rem; }
+.ach .tag { font-size: .66rem; font-weight: 700; color: var(--chalk-dim); white-space: nowrap; }
+.ach .bar { grid-column: 1 / -1; height: 5px; background: var(--mat-line); border-radius: 9px; overflow: hidden; }
+.ach .bar i { display: block; height: 100%; background: var(--accent); }
+.ach.done { border-color: var(--steel); cursor: pointer; }
+.ach.done .tag { color: var(--good); }
+.ach.cur { border-color: var(--accent); background: var(--steel-d); }
+.ach.cur .tag { color: var(--accent); }
+.achban {
+  position: fixed; z-index: 60; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 10px);
+  transform: translateX(-50%); max-width: calc(100% - 32px);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: var(--steel-d); border: 1px solid var(--accent); border-radius: 14px; padding: 8px 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5); pointer-events: none;
+  animation: achIn 3s ease forwards;
+}
+.achban .l { font-size: .66rem; font-weight: 700; letter-spacing: .12em; color: var(--accent); }
+.achban b { font-family: var(--display); font-weight: 400; font-size: 1rem; color: var(--chalk); }
+.achban small { font-size: .7rem; color: var(--chalk-dim); }
+@keyframes achIn { 0% { opacity: 0; transform: translate(-50%, -20px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -10px); } }
+.cell.belt { background: repeating-linear-gradient(90deg, #1d5c66 0 10px, #2b7a86 10px 20px); background-size: 40px 100%; animation: beltR 1.2s linear infinite; box-shadow: inset 0 4px 0 #f0b42999, inset 0 -4px 0 #f0b42999; }
+.cell.belt.l { animation-name: beltL; }
+@keyframes beltR { to { background-position: 40px 0; } }
+@keyframes beltL { to { background-position: -40px 0; } }
+.cell.belt::after { content: "›"; position: absolute; right: 4%; top: 50%; transform: translateY(-50%); color: var(--accent); opacity: .55; font: 700 1rem/1 var(--body); }
+.cell.belt.l::after { content: "‹"; right: auto; left: 4%; }
+.tile.wrapin .in { animation: wrapIn 260ms ease-out; }
+@keyframes wrapIn { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+.echip { font-family: var(--body) !important; font-size: .8rem !important; font-weight: 700; padding: 6px 10px !important; color: var(--chalk-dim); }
+.echip b { font-family: var(--display); font-weight: 400; color: var(--accent); margin-left: 2px; }
+@media (prefers-reduced-motion: reduce) { .cell.belt { animation: none; } }
 .menu-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .xfer { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .xfer h3 { margin: 6px 0 0; font-size: .8rem; letter-spacing: .1em; color: var(--chalk-dim); }
@@ -321,6 +374,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 @keyframes shimmer { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 .ball-line { fill: none; stroke: var(--steel-d); stroke-width: 2.4; }
+.obs.born .in { animation: born 320ms cubic-bezier(.2,.9,.3,1.4); }
 .tile.born .in { animation: born 320ms cubic-bezier(.2,.9,.3,1.4); }
 @keyframes born { from { transform: scale(1.6); } to { transform: scale(1); } }
 
@@ -438,10 +492,15 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       <button type="button" class="kin-av" id="kinAv" aria-label="筋一朗に話しかける"></button>
       <div class="bubble"><span class="who" id="kinWho">筋一朗</span><span id="kinSay"></span></div>
     </div>
+    <div class="menu-acts">
+      <button type="button" class="act" id="btnEndless">エンドレス<small id="actEndless"></small></button>
+      <button type="button" class="act" id="btnWardrobe">着せ替え<small id="actWardrobe"></small></button>
+      <button type="button" class="act" id="btnAch">実績<small id="actAch"></small></button>
+    </div>
     <div class="weeks" id="weeks"></div>
     <div class="menu-foot">
       <button class="pill" id="transfer" type="button">データ引き継ぎ</button>
-      <p class="legend">バージョン 2.8</p>
+      <p class="legend">バージョン 3.0</p>
     </div>
   </section>
 
@@ -553,6 +612,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     const bossDay = d === 6;
     const base = (bossDay ? pick([SHAPES.full, SHAPES.corners, SHAPES.diamond, SHAPES.cross]) : pick(Object.values(SHAPES))).map(s => s.split(''));
     if (bossDay) { base[3][3] = base[3][4] = base[4][3] = base[4][4] = 'B'; }
+    // WEEK 5以降：ルームランナー（流れる列）が出ることがある
+    const R2 = rng(i * 104729 + 7);
+    if (!bossDay && w >= 4 && R2() < 0.35) {
+      const rows = [1, 2, 3, 4, 5, 6].sort(() => R2() - 0.5).slice(0, R2() < 0.5 ? 1 : 2);
+      for (const r of rows) { const dir = R2() < 0.5 ? '>' : '<'; base[r] = base[r].map(ch => (ch === '.' ? dir : ch)); }
+    }
     const open = [];
     base.forEach((row, r) => row.forEach((ch, c) => { if (ch === '.') open.push([r, c]); }));
     const place = (n, ch) => {
@@ -563,7 +628,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     };
     if (bossDay) {
       place(Math.min(Math.floor(w / 2), 3), 'l');
-      return { part: d, name, moves: 26 + Math.min(w, 4), bossHp: Math.min(22 + w * 3, 45), goals: {}, layout: base.map(r => r.join('')) };
+      return { part: d, name, moves: 26 + Math.min(w, 4), bossHp: Math.min(22 + w * 3, 45), bossSkill: ['lock', 'lock', 'sweat', 'lock', 'sweat'][w % 5], goals: {}, layout: base.map(r => r.join('')) };
     }
     place(Math.min(4 + w, 12), 'b');
     if (w >= 3) place(Math.min(w - 1, 6), 't');
@@ -576,7 +641,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     return { part: d, name, moves: 24 + Math.floor(R() * 4), goals, layout: base.map(r => r.join('')) };
   }
   const getStage = i => (i < HAND.length ? HAND[i] : genStage(i));
-  const partLabel = s => (s.part === 6 ? 'ボス戦' : PARTS[s.part] + 'の日');
+  const partLabel = s => (s.endless ? 'エンドレス' : s.part === 6 ? 'ボス戦' : PARTS[s.part] + 'の日');
+  // エンドレス用の盤面（8×8＋ルームランナー1列）
+  function endlessStage() {
+    const base = SHAPES.full.map(r => r.split(''));
+    const r = 2 + Math.floor(Math.random() * 4), dir = Math.random() < 0.5 ? '>' : '<';
+    base[r] = base[r].map(() => dir);
+    return { endless: true, part: -1, name: '限界まで挙げろ！', moves: 40, goals: {}, layout: base.map(x => x.join('')) };
+  }
 
   const D = (() => {
     const cs = getComputedStyle(document.documentElement);
@@ -616,10 +688,21 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     // 初回：これまでの進み具合に応じて重量をプレゼント
     if (typeof progress.kg !== 'number') progress.kg = progress.unlocked * 300;
     if (!progress.inv || typeof progress.inv !== 'object') progress.inv = {};
+    // v3.0：実績・着せ替え用のデータ。今までの記録からできるだけ引き継ぐ
+    if (!progress.stats || typeof progress.stats !== 'object') {
+      const star3 = Object.values(progress.stars || {}).filter(v => v === 3).length;
+      progress.stats = { clears: progress.unlocked, star3, bossKills: Math.floor(progress.unlocked / 7), maxChain: 0, dbMade: 0, colorMade: 0, obsBroken: 0, sweatWiped: 0, toolsUsed: 0, loginDays: progress.streak || 0, endlessBest: 0, kgTotal: progress.kg || 0 };
+    }
+    if (!Array.isArray(progress.ach)) progress.ach = [];
+    if (!progress.wardrobe || typeof progress.wardrobe !== 'object') progress.wardrobe = { owned: [], eq: {} };
+    if (!Array.isArray(progress.wardrobe.owned)) progress.wardrobe.owned = [];
+    if (!progress.wardrobe.eq || typeof progress.wardrobe.eq !== 'object') progress.wardrobe.eq = {};
     soundOn = localStorage.getItem('mm-sound') !== 'off';
     seenGuide = localStorage.getItem('mm-guide3') === '1';
   } catch (e) {}
   const save = () => { try { localStorage.setItem('mm-progress', JSON.stringify(progress)); } catch (e) {} };
+  const stat = (key, add = 1) => { const st = progress.stats; st[key] = (st[key] || 0) + add; };
+  const statMax = (key, v) => { const st = progress.stats; if (v > (st[key] || 0)) st[key] = v; };
 
   // ---------- サウンド（Web Audioで合成） ----------
   let ac = null, master = null;
@@ -688,6 +771,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     },
     spawn()   { tone(660, 0.28, { type: 'triangle', vol: 0.2, to: 1320 }); tone(1980, 0.3, { vol: 0.06, delay: 0.12 }); },
     punch()   { tone(160, 0.16, { vol: 0.5, to: 60 }); noise(0.08, { vol: 0.35, freq: 1400 }); },
+    belt()    { noise(0.18, { vol: 0.12, freq: 700, to: 1200 }); tone(220, 0.12, { type: 'triangle', vol: 0.08 }); },
     db()      { noise(0.32, { vol: 0.3, freq: 500, to: 3000 }); tone(120, 0.2, { vol: 0.35, to: 50, delay: 0.38 }); noise(0.12, { vol: 0.3, freq: 600, delay: 0.38 }); },
     line()    { noise(0.35, { vol: 0.35, freq: 600, to: 4000 }); tone(300, 0.3, { type: 'sawtooth', vol: 0.06, to: 1200 }); },
     bomb()    { tone(150, 0.55, { vol: 0.5, to: 40 }); noise(0.4, { vol: 0.45, freq: 350, to: 120 }); },
@@ -849,7 +933,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   // ---------- ゲーム状態 ----------
   let grid = [], obs = [], hole = [], lockMask = [], lockEls = [];
-  let bossObj = null, movesUsed = 0, sweatCleared = false;
+  let bossObj = null, movesUsed = 0, sweatCleared = false, sweatGoal = false, belts = [], endless = null;
   const isLocked = (r, c) => !!(lockMask[r] && lockMask[r][c]);
   const isLockedK = k => isLocked(Math.floor(k / N), k % N);
   let busy = true, score = 0, selected = null, hintTimer = null, hinted = [];
@@ -1007,15 +1091,20 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       : `<span class="mini" data-t="${key}">${ICONS[key]}</span>`;
   }
   function renderHud() {
-    $('dayNum').textContent = `DAY ${stageIdx + 1}・${partLabel(stage)}`;
+    $('dayNum').textContent = stage.endless ? 'エンドレスモード' : `DAY ${stageIdx + 1}・${partLabel(stage)}`;
     $('dayName').textContent = stage.name;
     $('moves').textContent = moves;
     $('movesBox').classList.toggle('low', moves <= 5);
     $('score').textContent = score.toLocaleString();
+    if (stage.endless && $('eNext')) $('eNext').textContent = Math.max(0, endless.next - score).toLocaleString();
   }
   function renderGoals() {
     const box = $('goals');
     box.innerHTML = '';
+    if (stage && stage.endless) {
+      box.innerHTML = `<div class="goal echip">ベスト<b>${(progress.stats.endlessBest || 0).toLocaleString()}</b>kg</div><div class="goal echip">手数+5まで<b id="eNext">${Math.max(0, endless.next - score).toLocaleString()}</b>kg</div>`;
+      return;
+    }
     for (const key of Object.keys(goals)) {
       const el = document.createElement('div');
       el.className = 'goal';
@@ -1076,8 +1165,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       <div class="row">${miniHtml('tire')}<div><b>タイヤ</b><span class="how">重いので2回当てないと壊れない</span></div></div>
       <div class="row">${miniHtml('locker')}<div><b>ロッカー</b><span class="how">中のアイテムは動かせない。そのマスを含めてそろえると扉が開く</span></div></div>
       <div class="row">${miniHtml('sweat')}<div><b>汗</b><span class="how">1手のあいだに1つも拭かないと、となりのマスに広がる</span></div></div>
+      <div class="row"><span class="mini" data-o="belt"><svg viewBox="0 0 40 40"><rect x="3" y="12" width="34" height="16" rx="8" fill="#33434e" stroke="#7d8b95" stroke-width="2.5"/><path d="M12 20h14m-5-5 5 5-5 5" stroke="#f0b429" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>ルームランナー</b><span class="how">1手ごとに、その列のアイテムが矢印の向きに1マス流れる。流れでそろっても消えるので、うまく使おう</span></div></div>
       <h3>ボス戦（毎週7日目）</h3>
-      <div class="row">${miniHtml('boss')}<div><b>コーチ</b><span class="how">となりで消すか、アイテムを当ててHPを0に。5手ごとに「喝！」でアイテム1つをロッカーに閉じこめてくる。特殊アイテムを当てると2ダメージ</span></div></div>
+      <div class="row">${miniHtml('boss')}<div><b>コーチ</b><span class="how">となりで消すか、アイテムを当ててHPを0に。コーチによって技がちがう。「喝！」でロッカーに閉じこめたり、汗をまき散らしたりしてくる。特殊アイテムを当てると2ダメージ</span></div></div>
     </div>
     <p>特殊アイテム同士を入れ替えると合体技！</p>`;
 
@@ -1126,14 +1216,16 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     const next = $('weeks').querySelector('.dayb.next');
     if (next) next.scrollIntoView({ block: 'center' });
     BGM.start('menu');
+    renderActs();
     kinGreet(progress.lastLogin);
     if (!$('overlay')) checkLogin();
+    checkAch();
   }
   // ---------- データ引き継ぎ ----------
   // 形式: MM1-<base64(JSON)>-<チェック用の数字>
   function checksum(str) { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 999983; return h; }
   function exportCode() {
-    const b64 = btoa(JSON.stringify({ unlocked: progress.unlocked, stars: progress.stars, kg: progress.kg || 0, inv: progress.inv || {}, lastLogin: progress.lastLogin || '', streak: progress.streak || 0 }));
+    const b64 = btoa(JSON.stringify({ unlocked: progress.unlocked, stars: progress.stars, kg: progress.kg || 0, inv: progress.inv || {}, lastLogin: progress.lastLogin || '', streak: progress.streak || 0, st: progress.stats, ach: progress.ach, wd: progress.wardrobe, title: progress.title || '' }));
     return `MM1-${b64}-${checksum(b64)}`;
   }
   function parseCode(code) {
@@ -1153,7 +1245,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     if (d.inv && typeof d.inv === 'object') for (const [k, v] of Object.entries(d.inv)) if (ITEM_NAMES[k] && Number.isInteger(v) && v >= 0 && v < 10000) inv[k] = v;
     const lastLogin = typeof d.lastLogin === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.lastLogin) ? d.lastLogin : '';
     const streak = Number.isInteger(d.streak) && d.streak >= 0 ? d.streak : 0;
-    return { unlocked: d.unlocked, stars, kg, inv, lastLogin, streak };
+    const st = {};
+    if (d.st && typeof d.st === 'object') for (const [k, v] of Object.entries(d.st)) if (/^[a-zA-Z0-9]+$/.test(k) && Number.isFinite(v) && v >= 0) st[k] = Math.floor(v);
+    const ach = Array.isArray(d.ach) ? d.ach.filter(id => ACH.some(a => a.id === id)) : [];
+    const owned = d.wd && Array.isArray(d.wd.owned) ? d.wd.owned.filter(id => WARDROBE.some(x => x.id === id)) : [];
+    const eq = {};
+    if (d.wd && d.wd.eq && typeof d.wd.eq === 'object') for (const [sl, v] of Object.entries(d.wd.eq)) if (WARDROBE.some(x => x.slot === sl && x.v === v)) eq[sl] = v;
+    const title = typeof d.title === 'string' && ACH.some(a => a.id === d.title) ? d.title : '';
+    return { unlocked: d.unlocked, stars, kg, inv, lastLogin, streak, st, ach, owned, eq, title };
   }
   const sumStars = st => Object.values(st).reduce((a, b) => a + b, 0);
   function showTransfer() {
@@ -1189,6 +1288,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       for (const [k, v] of Object.entries(d.inv)) merged.inv[k] = Math.max(merged.inv[k] || 0, v);
       if (d.lastLogin && d.lastLogin > (progress.lastLogin || '')) { merged.lastLogin = d.lastLogin; merged.streak = d.streak; }
       for (const [k, v] of Object.entries(d.stars)) merged.stars[k] = Math.max(merged.stars[k] || 0, v);
+      merged.stats = { ...(progress.stats || {}) };
+      for (const [k, v] of Object.entries(d.st)) merged.stats[k] = Math.max(merged.stats[k] || 0, v);
+      merged.ach = [...new Set([...(progress.ach || []), ...d.ach])];
+      merged.wardrobe = { owned: [...new Set([...(progress.wardrobe?.owned || []), ...d.owned])], eq: { ...d.eq, ...(progress.wardrobe?.eq || {}) } };
+      if (!progress.title && d.title) merged.title = d.title;
       progress = merged;
       save();
       let saved = null;
@@ -1220,10 +1324,57 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     { from: 90, name: '脱いだらすごい' },
     { from: 115, name: 'ゴリマッチョ' },
     { from: 140, name: 'ボディビルダー' },
-    { from: 170, name: '筋肉の神' }
+    { from: 170, name: '筋肉の神' },
+    { from: 200, name: '地区大会', cup: 1 },
+    { from: 250, name: '県大会', cup: 1 },
+    { from: 300, name: '九州大会', cup: 2 },
+    { from: 370, name: '全日本選手権', cup: 2 },
+    { from: 450, name: 'アジア選手権', cup: 3 },
+    { from: 550, name: '世界選手権', cup: 3 },
+    { from: 700, name: 'オリンピア', cup: 4 }
   ];
   function kinLevel() { let lv = 0; KIN_FORMS.forEach((f, i) => { if (progress.unlocked >= f.from) lv = i; }); return lv; }
-  function kinSvg(lv = 0, mood = 'normal') {
+  // ---------- 着せ替え ----------
+  const LOOK_DEFAULT = { band: 'yellow', face: 'none', top: 'auto', neck: 'none', db: 'silver', bg: 'none' };
+  const SLOTS = [['band', '頭'], ['face', '顔'], ['top', '服'], ['neck', '首'], ['db', 'ダンベル'], ['bg', '背景']];
+  const WARDROBE = [
+    { id: 'band_yellow', slot: 'band', v: 'yellow', name: '黄ハチマキ', price: 0 },
+    { id: 'band_red', slot: 'band', v: 'red', name: '赤ハチマキ', price: 20000 },
+    { id: 'band_black', slot: 'band', v: 'black', name: '黒ハチマキ', price: 20000 },
+    { id: 'band_white', slot: 'band', v: 'white', name: '白ハチマキ', price: 20000 },
+    { id: 'band_cap', slot: 'band', v: 'cap', name: 'キャップ', price: 80000 },
+    { id: 'band_rainbow', slot: 'band', v: 'rainbow', name: '虹ハチマキ', price: 150000 },
+    { id: 'face_none', slot: 'face', v: 'none', name: 'なし', price: 0 },
+    { id: 'face_stache', slot: 'face', v: 'stache', name: '口ひげ', price: 40000 },
+    { id: 'face_sun', slot: 'face', v: 'sun', name: 'サングラス', price: 60000 },
+    { id: 'top_auto', slot: 'top', v: 'auto', name: 'おまかせ', price: 0 },
+    { id: 'top_red', slot: 'top', v: 'red', name: '赤タンク', price: 0 },
+    { id: 'top_blue', slot: 'top', v: 'blue', name: '青タンク', price: 30000 },
+    { id: 'top_black', slot: 'top', v: 'black', name: '黒タンク', price: 30000 },
+    { id: 'top_stringer', slot: 'top', v: 'stringer', name: 'ストリンガー', price: 50000 },
+    { id: 'top_none', slot: 'top', v: 'none', name: '上裸', price: 80000 },
+    { id: 'top_gold', slot: 'top', v: 'gold', name: '金タンク', price: 300000 },
+    { id: 'neck_none', slot: 'neck', v: 'none', name: 'なし', price: 0 },
+    { id: 'neck_towel', slot: 'neck', v: 'towel', name: 'タオル', price: 30000 },
+    { id: 'neck_chain', slot: 'neck', v: 'chain', name: '金のチェーン', price: 200000 },
+    { id: 'db_silver', slot: 'db', v: 'silver', name: '銀ダンベル', price: 0 },
+    { id: 'db_black', slot: 'db', v: 'black', name: '黒ダンベル', price: 40000 },
+    { id: 'db_pink', slot: 'db', v: 'pink', name: 'ピンクダンベル', price: 40000 },
+    { id: 'db_gold', slot: 'db', v: 'gold', name: '金ダンベル', price: 500000 },
+    { id: 'bg_none', slot: 'bg', v: 'none', name: 'なし', price: 0 },
+    { id: 'bg_gym', slot: 'bg', v: 'gym', name: 'ジム', price: 60000 },
+    { id: 'bg_spot', slot: 'bg', v: 'spot', name: 'スポットライト', price: 150000 },
+    { id: 'bg_fire', slot: 'bg', v: 'fire', name: '炎のオーラ', price: 400000 }
+  ];
+  const DB_COLORS = { silver: ['#c5ccd1', '#6b767e', '#808b93'], black: ['#9aa3a9', '#1d2125', '#2f353a'], pink: ['#f6dbe4', '#d9668f', '#ec97b5'], gold: ['#fff0b8', '#c98a12', '#f0b429'] };
+  const BAND_COLORS = { yellow: '#f0b429', red: '#d9473f', black: '#24282c', white: '#f1efe8' };
+  const TANK_COLORS = { red: '#d9473f', blue: '#3b7dd8', black: '#24282c', gold: '#e0a51e' };
+  const CUP_COLORS = ['', '#cd7f32', '#c9d1d6', '#f0b429', '#ffd24a'];
+  function curLook() { return { ...LOOK_DEFAULT, ...((progress.wardrobe && progress.wardrobe.eq) || {}) }; }
+  function kinSvg(lvIn = 0, mood = 'normal', look) {
+    const L = look || curLook();
+    const lv = Math.min(lvIn, 9);
+    const cup = (KIN_FORMS[lvIn] && KIN_FORMS[lvIn].cup) || 0;
     const k = 0.2 + lv * 0.17;
     const tan = lv >= 7;
     const skin = tan ? '#d69a6a' : '#e9b68a', skd = tan ? '#a8703f' : '#c98f62', ink = '#2c1d14';
@@ -1232,7 +1383,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     const sx = tw - 12, ex = sx + 28 + 18 * k, hx = 112 + 14 * k;
     const hy = 186 + up, ey = 268 + up * 0.4;
     const ua = 18 + 30 * k, fa = 15 + 24 * k, br = 8 + 22 * k, dr = 10 + 16 * k;
-    const db = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-34" y="-6" width="68" height="12" rx="3" fill="#c5ccd1"/><rect x="-44" y="-26" width="16" height="52" rx="5" fill="#6b767e"/><rect x="28" y="-26" width="16" height="52" rx="5" fill="#6b767e"/><rect x="-56" y="-18" width="13" height="36" rx="4" fill="#808b93"/><rect x="43" y="-18" width="13" height="36" rx="4" fill="#808b93"/></g>`;
+    const dc = DB_COLORS[L.db] || DB_COLORS.silver;
+    const db = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-34" y="-6" width="68" height="12" rx="3" fill="${dc[0]}"/><rect x="-44" y="-26" width="16" height="52" rx="5" fill="${dc[1]}"/><rect x="28" y="-26" width="16" height="52" rx="5" fill="${dc[1]}"/><rect x="-56" y="-18" width="13" height="36" rx="4" fill="${dc[2]}"/><rect x="43" y="-18" width="13" height="36" rx="4" fill="${dc[2]}"/></g>`;
     const arm = side => {
       const X = v => 256 + side * v;
       const bx = X((sx + ex) / 2 + 4), by = (314 + ey) / 2 + 2;
@@ -1246,15 +1398,27 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         + db(X(hx), hy - 14)
         + `<circle cx="${X(hx)}" cy="${hy - 2}" r="${12 + 10 * k}" fill="${skin}"/>`;
     };
-    // 胸と腹筋
     const pw = 30 + lv * 4.5;
     const pecs = lv >= 4 ? `<path d="M256 338 Q${256 - pw} 326 ${256 - pw - 4} 366 Q${256 - pw / 2} 394 256 382 Z" fill="${skin}" stroke="${skd}" stroke-width="3"/><path d="M256 338 Q${256 + pw} 326 ${256 + pw + 4} 366 Q${256 + pw / 2} 394 256 382 Z" fill="${skin}" stroke="${skd}" stroke-width="3"/>` : '';
     const aw = 22 + lv * 1.6;
     const abs = lv >= 6 ? `<g fill="none" stroke="${skd}" stroke-width="3.2" stroke-linecap="round" opacity=".75"><path d="M256 392 V520"/><path d="M${256 - aw} 418 Q256 424 ${256 + aw} 418"/><path d="M${256 - aw + 2} 448 Q256 454 ${256 + aw - 2} 448"/><path d="M${256 - aw + 4} 478 Q256 484 ${256 + aw - 4} 478"/><path d="M${256 - tw + 30} 410 q8 40 18 90 M${256 + tw - 30} 410 q-8 40 -18 90"/></g>` : '';
+    const topStyle = L.top === 'auto' ? (lv <= 3 ? 'red' : lv <= 5 ? 'stringer' : 'none') : L.top;
     let shirt = '';
-    if (lv <= 3) shirt = `<path d="M${256 - tw + 26} 330 Q256 312 ${256 + tw - 26} 330 L${256 + wa - 6} 540 L${256 - wa + 6} 540 Z" fill="#d9473f"/><path d="M228 324 Q256 354 284 324" fill="${skin}"/><text x="256" y="452" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="46" fill="#f0b429">筋</text>`;
-    else if (lv <= 5) shirt = `<path d="M${256 - 24} 326 L${256 - tw + 44} 396 M${256 + 24} 326 L${256 + tw - 44} 396" stroke="#24282c" stroke-width="10" stroke-linecap="round"/><path d="M${256 - tw + 34} 396 Q256 384 ${256 + tw - 34} 396 L${256 + wa - 6} 540 L${256 - wa + 6} 540 Z" fill="#24282c"/><text x="256" y="470" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="38" fill="#f0b429">筋</text>`;
+    if (TANK_COLORS[topStyle]) {
+      const tc = TANK_COLORS[topStyle];
+      shirt = `<path d="M${256 - tw + 26} 330 Q256 312 ${256 + tw - 26} 330 L${256 + wa - 6} 540 L${256 - wa + 6} 540 Z" fill="${tc}"/><path d="M228 324 Q256 354 284 324" fill="${skin}"/><text x="256" y="452" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="46" fill="${topStyle === 'gold' ? '#5a3a06' : '#f0b429'}">筋</text>`;
+    } else if (topStyle === 'stringer') {
+      shirt = `<path d="M${256 - 24} 326 L${256 - tw + 44} 396 M${256 + 24} 326 L${256 + tw - 44} 396" stroke="#24282c" stroke-width="10" stroke-linecap="round"/><path d="M${256 - tw + 34} 396 Q256 384 ${256 + tw - 34} 396 L${256 + wa - 6} 540 L${256 - wa + 6} 540 Z" fill="#24282c"/><text x="256" y="470" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="38" fill="#f0b429">筋</text>`;
+    }
     const traps = lv >= 3 ? `<path d="M${256 - nw / 2} 262 Q${256 - tw * 0.55} 292 ${256 - tw + 10} 318 L${256 + tw - 10} 318 Q${256 + tw * 0.55} 292 ${256 + nw / 2} 262 Z" fill="${skin}"/>` : '';
+    // 首まわり
+    let neck = '';
+    if (L.neck === 'towel') neck = `<path d="M${256 - nw / 2 - 16} 290 Q256 334 ${256 + nw / 2 + 16} 290 L${256 + nw / 2 + 22} 368 L${256 + nw / 2 + 2} 370 L${256 + nw / 2 - 4} 314 Q256 340 ${256 - nw / 2 + 4} 314 L${256 - nw / 2 - 2} 370 L${256 - nw / 2 - 22} 368 Z" fill="#f4f6f7" stroke="#c9d0d4" stroke-width="2.5"/>`;
+    else if (L.neck === 'chain') neck = `<path d="M${256 - nw / 2 - 4} 300 Q256 360 ${256 + nw / 2 + 4} 300" fill="none" stroke="#f0b429" stroke-width="7" stroke-dasharray="8 3"/><circle cx="256" cy="344" r="9" fill="#f0b429"/>`;
+    else if (cup) {
+      const mc = CUP_COLORS[cup], mr = cup >= 4 ? 26 : 20;
+      neck = `<path d="M${256 - 22} 300 L256 ${352 - mr} L${256 + 22} 300" fill="none" stroke="#3b7dd8" stroke-width="9"/><circle cx="256" cy="352" r="${mr}" fill="${mc}" stroke="#00000033" stroke-width="3"/><path d="M256 ${352 - mr * 0.5} l${mr * 0.15} ${mr * 0.32} ${mr * 0.35} .05 -${mr * 0.27} ${mr * 0.22} .1 ${mr * 0.35} -${mr * 0.33} -${mr * 0.2} -${mr * 0.33} ${mr * 0.2} .1 -${mr * 0.35} -${mr * 0.27} -${mr * 0.22} ${mr * 0.35} -.05z" fill="#ffffffaa"/>`;
+    }
     let mouth, eyes, extra = '';
     if (mood === 'cheer') {
       eyes = `<path d="M228 242 q8 -9 16 0 M268 242 q8 -9 16 0" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
@@ -1268,20 +1432,35 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       eyes = `<circle cx="236" cy="240" r="5.5" fill="${ink}"/><circle cx="276" cy="240" r="5.5" fill="${ink}"/>`;
       mouth = `<path d="M234 256 Q256 280 278 256 Z" fill="#fff" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`;
     }
-    const aura = lv >= 9 ? `<defs><radialGradient id="kinAura" cx=".5" cy=".55" r=".5"><stop offset=".3" stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs><circle cx="256" cy="320" r="230" fill="url(#kinAura)"/>` : '';
-    const band = lv >= 9 ? '#fff4c2' : '#f0b429';
-    return `<svg viewBox="40 100 432 432" xmlns="http://www.w3.org/2000/svg">
-      ${aura}
+    let face = '';
+    if (L.face === 'sun') face = `<g><rect x="219" y="229" width="32" height="19" rx="7" fill="#111"/><rect x="261" y="229" width="32" height="19" rx="7" fill="#111"/><path d="M250 236 h12 M219 234 l-14 -4 M293 234 l14 -4" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M224 234 h9" stroke="#fff" stroke-width="2.5" opacity=".55" stroke-linecap="round"/></g>`;
+    else if (L.face === 'stache') face = `<path d="M232 253 Q244 243 256 250 Q268 243 280 253 Q268 259 256 254 Q244 259 232 253Z" fill="${ink}"/>`;
+    // 頭
+    let headgear;
+    const bandFill = L.band === 'rainbow' ? 'url(#kinRainbow)' : (BAND_COLORS[L.band] || (lv >= 9 ? '#fff4c2' : '#f0b429'));
+    const hair = `<path d="M198 214 Q200 156 256 156 Q312 156 314 214 Q300 186 256 186 Q212 186 198 214Z" fill="${ink}"/>`;
+    if (L.band === 'cap') headgear = `<path d="M195 208 Q196 148 256 148 Q316 148 317 208 Q290 194 256 194 Q222 194 195 208Z" fill="#d9473f"/><path d="M300 200 Q346 194 364 210 Q334 216 300 212Z" fill="#a8332c"/><circle cx="256" cy="150" r="5" fill="#a8332c"/><text x="256" y="186" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="22" fill="#fff">MM</text>`;
+    else headgear = `${hair}<rect x="198" y="192" width="116" height="18" rx="7" fill="${bandFill}"/><path d="M310 198 l26 -10 -6 22z" fill="${bandFill}"/>`;
+    if (cup >= 4) headgear += `<path d="M212 168 l10 -30 l18 22 l16 -32 l16 32 l18 -22 l10 30 Z" fill="#ffd24a" stroke="#b37a0c" stroke-width="3" stroke-linejoin="round"/><circle cx="256" cy="150" r="5" fill="#d9473f"/>`;
+    // 背景
+    let bgArt = '';
+    const defs = `<defs><radialGradient id="kinAura" cx=".5" cy=".55" r=".5"><stop offset=".3" stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient><radialGradient id="kinFire" cx=".5" cy=".6" r=".55"><stop offset=".25" stop-color="#ffb13b" stop-opacity=".95"/><stop offset=".6" stop-color="#e2452f" stop-opacity=".55"/><stop offset="1" stop-color="#e2452f" stop-opacity="0"/></radialGradient><linearGradient id="kinSpot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity=".85"/><stop offset="1" stop-color="#fffbe6" stop-opacity=".08"/></linearGradient><linearGradient id="kinRainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2452f"/><stop offset=".25" stop-color="#f0b429"/><stop offset=".5" stop-color="#4fbc7f"/><stop offset=".75" stop-color="#3b7dd8"/><stop offset="1" stop-color="#8456cf"/></linearGradient></defs>`;
+    if (L.bg === 'gym') bgArt = `<rect x="40" y="100" width="432" height="432" fill="#2b3a46"/><rect x="40" y="440" width="432" height="92" fill="#3a3f44"/><g stroke="#ffffff22" stroke-width="3"><path d="M40 470 H472 M40 500 H472"/></g><rect x="60" y="150" width="90" height="12" rx="3" fill="#57616a"/><rect x="362" y="150" width="90" height="12" rx="3" fill="#57616a"/><circle cx="74" cy="156" r="14" fill="#1d2125"/><circle cx="438" cy="156" r="14" fill="#1d2125"/>`;
+    else if (L.bg === 'spot') bgArt = `<rect x="40" y="100" width="432" height="432" fill="#14161a"/><path d="M206 100 L306 100 L440 532 L72 532 Z" fill="url(#kinSpot)"/>`;
+    else if (L.bg === 'fire') bgArt = `<circle cx="256" cy="330" r="240" fill="url(#kinFire)"/>`;
+    else if (cup >= 4) bgArt = `<path d="M206 100 L306 100 L440 532 L72 532 Z" fill="url(#kinSpot)"/><circle cx="256" cy="320" r="230" fill="url(#kinAura)"/>`;
+    else if (lv >= 9) bgArt = `<circle cx="256" cy="320" r="230" fill="url(#kinAura)"/>`;
+    return `<svg viewBox="40 100 432 432" xmlns="http://www.w3.org/2000/svg">${defs}
+      ${bgArt}
       <path d="M${256 - tw} 316 Q256 290 ${256 + tw} 316 L${256 + wa} 540 L${256 - wa} 540 Z" fill="${skin}"/>
       ${traps}${pecs}${abs}${shirt}
       ${arm(-1)}${arm(1)}
       <rect x="${256 - nw / 2}" y="250" width="${nw}" height="62" rx="12" fill="${skd}"/>
+      ${neck}
       <circle cx="256" cy="218" r="58" fill="${skin}"/>
-      <path d="M198 214 Q200 156 256 156 Q312 156 314 214 Q300 186 256 186 Q212 186 198 214Z" fill="${ink}"/>
-      <rect x="198" y="192" width="116" height="18" rx="7" fill="${band}"/>
-      <path d="M310 198 l26 -10 -6 22z" fill="${band}"/>
+      ${headgear}
       <path d="M226 ${mood === 'grit' ? 224 : 226} l20 ${mood === 'grit' ? 7 : 5} M286 ${mood === 'grit' ? 224 : 226} l-20 ${mood === 'grit' ? 7 : 5}" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
-      ${eyes}${mouth}${extra}
+      ${eyes}${mouth}${face}${extra}
     </svg>`;
   }
   let voiceOn = true;
@@ -1334,14 +1513,19 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     '正方形にそろえるとダンベルができる。ボスめがけて飛んでいくぞ',
     'ゴールデンプロテインは同じ色を全部消して、となりの障害物も壊せる！',
     '道具は手数を使わない。あと1手が足りないときに頼れ！',
-    '毎日開けばログインボーナス。7日目は豪華だぞ'
+    '毎日開けばログインボーナス。7日目は豪華だぞ',
+    'ルームランナーの流れでそろうと、手数を使わずに消せるぞ',
+    'エンドレスで自己ベストを狙え！重量が増えるほど手数も増える',
+    '貯めた重量で着せ替えができる。おしゃれも筋肉のうちだ',
+    '実績を達成すると称号がもらえる。名前の前につけられるぞ'
   ];
   let kinTip = Math.floor(Math.random() * KIN_TIPS.length);
   function kinSay(text, mood = 'normal') {
     const lv = kinLevel();
     $('kinAv').innerHTML = kinSvg(lv, mood);
     const nextF = KIN_FORMS[lv + 1];
-    $('kinWho').textContent = `筋一朗 Lv.${lv + 1} ${KIN_FORMS[lv].name}${nextF ? `（次の変身まであと${nextF.from - progress.unlocked}日）` : '（最終形態）'}`;
+    const ttl = progress.title && ACH.find(a => a.id === progress.title);
+    $('kinWho').textContent = `${ttl ? `【${ttl.title}】` : ''}筋一朗 Lv.${lv + 1} ${KIN_FORMS[lv].name}${nextF ? `（次の${nextF.cup ? '大会' : '変身'}まであと${nextF.from - progress.unlocked}日）` : '（頂点）'}`;
     $('kinSay').textContent = text;
     speak(text);
     const av = $('kinAv'); av.classList.remove('bounce'); av.offsetWidth; av.classList.add('bounce');
@@ -1352,7 +1536,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     if (lv > progress.kinLv) {
       progress.kinLv = lv; save();
       SFX.spawn();
-      return kinSay(`見てくれ、パワーアップした！ Lv.${lv + 1}「${KIN_FORMS[lv].name}」になったぞ！`, 'cheer');
+      const f = KIN_FORMS[lv];
+      if (f.cup >= 4) return kinSay('ついにオリンピアの舞台だ！ここまで来られたのは、お前のおかげだ！', 'cheer');
+      if (f.cup) return kinSay(`大会ランクアップ！「${f.name}」に出場だ！メダルを見てくれ！`, 'cheer');
+      return kinSay(`見てくれ、パワーアップした！ Lv.${lv + 1}「${f.name}」になったぞ！`, 'cheer');
     }
     const ago = new Date(); ago.setDate(ago.getDate() - 2);
     if (prevLogin && prevLogin < dayKey(ago)) return kinSay('おかえり！筋肉は待っててくれたぞ', 'cheer');
@@ -1373,6 +1560,130 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     if (voiceOn) speak('声、オン！'); else try { speechSynthesis.cancel(); } catch (e) {}
   });
   renderVoice();
+
+  // ---------- 実績と称号 ----------
+  const ACH = [
+    { id: 'c1', title: '新入会員', desc: 'ステージを1回クリア', stat: 'clears', n: 1 },
+    { id: 'c100', title: '常連さん', desc: 'ステージを100回クリア', stat: 'clears', n: 100 },
+    { id: 'c500', title: 'ジムの主', desc: 'ステージを500回クリア', stat: 'clears', n: 500 },
+    { id: 'c1000', title: '鉄人', desc: 'ステージを1000回クリア', stat: 'clears', n: 1000 },
+    { id: 's50', title: 'フォームの鬼', desc: '★3クリアを50回', stat: 'star3', n: 50 },
+    { id: 's300', title: '完璧主義者', desc: '★3クリアを300回', stat: 'star3', n: 300 },
+    { id: 'b10', title: 'コーチ泣かせ', desc: 'コーチを10人倒す', stat: 'bossKills', n: 10 },
+    { id: 'b50', title: 'コーチキラー', desc: 'コーチを50人倒す', stat: 'bossKills', n: 50 },
+    { id: 'b100', title: 'コーチの天敵', desc: 'コーチを100人倒す', stat: 'bossKills', n: 100 },
+    { id: 'ch5', title: '連鎖の入口', desc: '1手で5連鎖', stat: 'maxChain', n: 5 },
+    { id: 'ch8', title: '連鎖マスター', desc: '1手で8連鎖', stat: 'maxChain', n: 8 },
+    { id: 'ch12', title: '連鎖の神', desc: '1手で12連鎖', stat: 'maxChain', n: 12 },
+    { id: 'db100', title: 'ダンベル職人', desc: 'ダンベルを100個作る', stat: 'dbMade', n: 100 },
+    { id: 'g30', title: '黄金の手', desc: 'ゴールデンプロテインを30個作る', stat: 'colorMade', n: 30 },
+    { id: 'o1000', title: '破壊神', desc: '障害物を1000個壊す', stat: 'obsBroken', n: 1000 },
+    { id: 'sw200', title: 'タオル係', desc: '汗を200個拭く', stat: 'sweatWiped', n: 200 },
+    { id: 't50', title: '道具使い', desc: '道具を50回使う', stat: 'toolsUsed', n: 50 },
+    { id: 'l30', title: '皆勤賞', desc: 'ログインボーナスを30回受け取る', stat: 'loginDays', n: 30 },
+    { id: 'e10k', title: 'スタミナ自慢', desc: 'エンドレスで1万kg', stat: 'endlessBest', n: 10000 },
+    { id: 'e30k', title: 'スタミナモンスター', desc: 'エンドレスで3万kg', stat: 'endlessBest', n: 30000 },
+    { id: 'e60k', title: '無限の体力', desc: 'エンドレスで6万kg', stat: 'endlessBest', n: 60000 },
+    { id: 'k1m', title: 'ミリオンリフター', desc: '累計100万kgを挙げる', stat: 'kgTotal', n: 1000000 },
+    { id: 'k10m', title: '重量級の伝説', desc: '累計1000万kgを挙げる', stat: 'kgTotal', n: 10000000 },
+    { id: 'w10', title: 'おしゃれマッチョ', desc: '着せ替えアイテムを10個買う', stat: 'owned', n: 10 },
+    { id: 'oly', title: 'Mr.オリンピア', desc: '筋一朗がオリンピアに出場する', stat: 'kinRank', n: 16 }
+  ];
+  function achValue(a) {
+    if (a.stat === 'owned') return progress.wardrobe.owned.length;
+    if (a.stat === 'kinRank') return kinLevel();
+    return progress.stats[a.stat] || 0;
+  }
+  const achQueue = [];
+  let achShowing = false;
+  function achBanner() {
+    if (achShowing || !achQueue.length) return;
+    achShowing = true;
+    const a = achQueue.shift();
+    const el = document.createElement('div');
+    el.className = 'achban';
+    el.innerHTML = `<span class="l">実績解除</span><b>「${a.title}」</b><small>${a.desc}・称号に設定できます</small>`;
+    document.body.appendChild(el);
+    SFX.star(2);
+    setTimeout(() => { el.remove(); achShowing = false; achBanner(); }, 3000);
+  }
+  function checkAch() {
+    const newly = [];
+    for (const a of ACH) {
+      if (progress.ach.includes(a.id)) continue;
+      if (achValue(a) >= a.n) { progress.ach.push(a.id); newly.push(a); }
+    }
+    if (!newly.length) return;
+    save();
+    if (newly.length > 2) achQueue.push({ title: `${newly.length}個の実績`, desc: 'メニューの「実績」で確認' });
+    else achQueue.push(...newly);
+    achBanner();
+    if (!$('menuView').hidden) renderActs();
+  }
+  function showAch() {
+    const done = ACH.filter(a => progress.ach.includes(a.id)).length;
+    const rows = ACH.map(a => {
+      const ok = progress.ach.includes(a.id), cur = progress.title === a.id;
+      const v = Math.min(achValue(a), a.n);
+      const tag = cur ? '称号に使用中' : ok ? 'タップで称号に' : `${v.toLocaleString()} / ${a.n.toLocaleString()}`;
+      return `<button type="button" class="ach ${ok ? 'done' : ''} ${cur ? 'cur' : ''}" data-a="${a.id}" ${ok ? '' : 'disabled'}><b>${ok ? '★ ' : ''}${a.title}</b><span class="tag">${tag}</span><small>${a.desc}</small>${ok ? '' : `<span class="bar"><i style="width:${(v / a.n) * 100}%"></i></span>`}</button>`;
+    }).join('');
+    showOverlay(`
+      <div class="big" style="font-size:1.25rem">実績</div>
+      <div class="ach-sum">${done} / ${ACH.length} 達成</div>
+      <p style="font-size:.78rem">達成した実績は称号になって、筋一朗の名前の前に表示されます</p>
+      <div class="ach-list">${rows}</div>`,
+      [{ label: '閉じる', sub: true, fn: () => { hideOverlay(); showMenu(); } }]);
+    document.querySelectorAll('.ach.done').forEach(btn => btn.addEventListener('click', () => {
+      progress.title = progress.title === btn.dataset.a ? '' : btn.dataset.a;
+      save(); SFX.select();
+      const top = document.querySelector('#overlay .card')?.scrollTop || 0;
+      showAch();
+      const card = document.querySelector('#overlay .card'); if (card) card.scrollTop = top;
+    }));
+  }
+  $('btnAch').addEventListener('click', () => { if (!$('overlay')) { SFX.select(); showAch(); } });
+
+  // 着せ替え画面
+  const ownedItem = x => x.price === 0 || progress.wardrobe.owned.includes(x.id);
+  function showWardrobe(slot = 'band', selId = null) {
+    const eq = curLook();
+    const items = WARDROBE.filter(x => x.slot === slot);
+    const sel = (selId && WARDROBE.find(x => x.id === selId)) || items.find(x => eq[slot] === x.v) || items[0];
+    const preview = { ...eq, [slot]: sel.v };
+    const kg = progress.kg || 0;
+    const isEq = eq[slot] === sel.v, own = ownedItem(sel);
+    const label = isEq ? '着用中' : own ? '着る' : kg >= sel.price ? `買って着る（${sel.price.toLocaleString()} kg）` : `重量が足りない（あと${(sel.price - kg).toLocaleString()} kg）`;
+    showOverlay(`
+      <div class="big" style="font-size:1.25rem">着せ替え</div>
+      <div class="wd-prev">${kinSvg(kinLevel(), 'cheer', preview)}</div>
+      <div class="wd-tabs">${SLOTS.map(([sl, n]) => `<button type="button" class="wd-tab ${sl === slot ? 'on' : ''}" data-slot="${sl}">${n}</button>`).join('')}</div>
+      <div class="wd-grid">${items.map(x => `<button type="button" class="wd-item ${x.id === sel.id ? 'on' : ''} ${eq[slot] === x.v ? 'eq' : ''} ${ownedItem(x) ? 'own' : ''}" data-id="${x.id}">${x.name}<span class="wp">${eq[slot] === x.v ? '着用中' : ownedItem(x) ? '持っている' : x.price.toLocaleString() + ' kg'}</span></button>`).join('')}</div>
+      <p class="wallet-line">所持 <b>${kg.toLocaleString()} kg</b></p>
+      <button type="button" class="btn" id="wdAct" ${isEq || (!own && kg < sel.price) ? 'disabled style="opacity:.45"' : ''}>${label}</button>`,
+      [{ label: '閉じる', sub: true, fn: () => { hideOverlay(); showMenu(); kinSay('どうだ、似合ってるだろ？', 'cheer'); } }]);
+    document.querySelectorAll('.wd-tab').forEach(b => b.addEventListener('click', () => { SFX.select(); showWardrobe(b.dataset.slot); }));
+    document.querySelectorAll('.wd-item').forEach(b => b.addEventListener('click', () => { SFX.select(); showWardrobe(slot, b.dataset.id); }));
+    $('wdAct').addEventListener('click', () => {
+      if (isEq) return;
+      if (!own) {
+        if ((progress.kg || 0) < sel.price) return;
+        progress.kg -= sel.price;
+        progress.wardrobe.owned.push(sel.id);
+        SFX.clear();
+      } else SFX.select();
+      progress.wardrobe.eq[slot] = sel.v;
+      save();
+      checkAch();
+      showWardrobe(slot, sel.id);
+    });
+  }
+  $('btnWardrobe').addEventListener('click', () => { if (!$('overlay')) { SFX.select(); showWardrobe(); } });
+  function renderActs() {
+    $('actEndless').textContent = `ベスト ${(progress.stats.endlessBest || 0).toLocaleString()}kg`;
+    $('actWardrobe').textContent = `${WARDROBE.filter(ownedItem).length} / ${WARDROBE.length}`;
+    $('actAch').textContent = `${progress.ach.length} / ${ACH.length}`;
+  }
 
   // ---------- ストック ----------
   const stock = id => (progress.inv && progress.inv[id]) || 0;
@@ -1415,6 +1726,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       [{ label: '受け取る', fn: () => {
         if (progress.lastLogin !== today) {
           for (const [k, n] of Object.entries(rw)) progress.inv[k] = (progress.inv[k] || 0) + n;
+          stat('loginDays');
           progress.lastLogin = today;
           progress.streak = streak;
           save();
@@ -1474,6 +1786,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     busy = true;
     aiming = null;
     if (free) progress.inv[t.id]--; else progress.kg -= t.price;
+    stat('toolsUsed');
     save();
     renderTools();
     clearHint(); clearSel();
@@ -1489,17 +1802,19 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       await resolve(new Set(), [act], false);
     }
     sweatCleared = keepSweat;
-    if (goalsDone()) return stageClear();
+    if (!stage.endless && goalsDone()) return stageClear();
+    if (stage.endless) endlessBonus();
     if (!anySpecial() && !findMove(typesOf())) await shuffle();
     busy = false;
     renderTools();
     scheduleHint();
   }
 
-  function startStage(i) {
+  function startStage(i, custom) {
     stageIdx = i;
     aiming = null;
-    stage = getStage(i);
+    stage = custom || getStage(i);
+    endless = stage.endless ? { next: 1500, step: 1500, n: 0 } : null;
     BGM.stop();
     hideOverlay();
     $('menuView').hidden = true;
@@ -1522,6 +1837,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     if (cnt('t')) goals.tire = cnt('t');
     if (cnt('l')) goals.locker = cnt('l');
     if (cnt('s')) goals.sweat = cnt('s');
+    sweatGoal = cnt('s') > 0;
     movesUsed = 0;
     sweatCleared = false;
     renderHud(); renderGoals(); renderTools();
@@ -1558,9 +1874,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       setTimeout(() => BGM.start(songName()), 300);
     };
     const showStart = () => { showOverlay(
-      `<div class="label">DAY ${i + 1}・${partLabel(stage)}</div>
+      `<div class="label">${stage.endless ? 'エンドレスモード' : `DAY ${i + 1}・${partLabel(stage)}`}</div>
        <div class="big">${stage.name}</div>
-       <p>${stage.moves}手以内に${stage.bossHp ? 'コーチを倒そう' : 'クリアしよう'}</p>
+       ${stage.endless
+         ? `<p>手数${stage.moves}から、どこまで挙げられるか挑戦！<br>挙げた重量に応じて手数が増える。6手ごとに重りが追加される</p><p>自己ベスト <b style="color:var(--accent)">${(progress.stats.endlessBest || 0).toLocaleString()} kg</b></p>`
+         : `<p>${stage.moves}手以内に${stage.bossHp ? 'コーチを倒そう' : 'クリアしよう'}</p>`}
+       ${stage.bossHp ? `<p style="color:${stage.bossSkill === 'sweat' ? 'var(--t0h)' : 'var(--chalk-dim)'}">${stage.bossSkill === 'sweat' ? 'このコーチは汗をまき散らしてくる！' : 'このコーチは「喝！」でロッカーに閉じこめてくる'}</p>` : ''}
+       ${/[<>]/.test(stage.layout.join('')) ? '<p>ルームランナーあり：1手ごとにアイテムが流れる</p>' : ''}
        <div class="goals" style="justify-content:center">${goalsHtml(goals)}</div>
        ${stars ? `<div class="stars" style="transform:scale(.6)">${[0, 1, 2].map(k => STAR.replace('<svg', `<svg class="${k < stars ? 'on' : ''}"`)).join('')}</div>` : ''}
        ${boostHtml()}`,
@@ -1603,13 +1923,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   function buildBoard() {
     board.innerHTML = '';
-    grid = []; obs = []; hole = []; lockMask = []; lockEls = []; bossObj = null;
+    grid = []; obs = []; hole = []; lockMask = []; lockEls = []; belts = []; bossObj = null;
     for (let r = 0; r < N; r++) {
       grid.push(Array(N).fill(null));
       obs.push(Array(N).fill(null));
       lockEls.push(Array(N).fill(null));
       hole.push(stage.layout[r].split('').map(ch => ch === 'x'));
       lockMask.push(stage.layout[r].split('').map(ch => (ch === 'l' ? 1 : 0)));
+      belts.push(stage.layout[r].split('').map(ch => (ch === '>' ? 1 : ch === '<' ? -1 : 0)));
     }
     // マス目の背景（角を丸める）
     const open = (r, c) => inB(r, c) && !hole[r][c];
@@ -1621,6 +1942,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       if (!open(r - 1, c) && !open(r, c + 1)) cell.classList.add('r-tr');
       if (!open(r + 1, c) && !open(r, c - 1)) cell.classList.add('r-bl');
       if (!open(r + 1, c) && !open(r, c + 1)) cell.classList.add('r-br');
+      if (belts[r][c]) { cell.classList.add('belt'); if (belts[r][c] < 0) cell.classList.add('l'); }
       posStyle(cell, r, c);
       board.appendChild(cell);
     }
@@ -1702,6 +2024,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     progress.stars[stageIdx] = Math.max(progress.stars[stageIdx] || 0, stars);
     progress.unlocked = Math.max(progress.unlocked, stageIdx + 1);
     progress.kg = (progress.kg || 0) + score;
+    stat('clears'); stat('kgTotal', score);
+    if (stars === 3) stat('star3');
+    if (stage.bossHp) stat('bossKills');
     save();
     SFX.clear();
     toast('<em>クリア！</em>');
@@ -1718,6 +2043,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       ]
     );
     for (let k = 0; k < stars; k++) setTimeout(() => SFX.star(k), 250 + k * 250);
+    setTimeout(checkAch, 1200);
   }
 
   async function stageFail() {
@@ -1727,7 +2053,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     SFX.fail();
     const earned = Math.floor(score / 2);
     progress.kg = (progress.kg || 0) + earned;
+    stat('kgTotal', score);
     save();
+    setTimeout(checkAch, 1200);
     await sleep(400);
     const rest = {};
     for (const t in goals) if (goals[t] > 0) rest[t] = goals[t];
@@ -1901,7 +2229,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         o.el.classList.add('gone');
         setTimeout(() => o.el.remove(), D.pop + 10);
         obs[Math.floor(k / N)][k % N] = null;
-        if (o.kind === 'sweat') sweatCleared = true;
+        if (o.kind === 'sweat') { sweatCleared = true; stat('sweatWiped'); }
+        stat('obsBroken');
         if (goals[o.kind] > 0) { goals[o.kind]--; updateGoal(o.kind); }
       } else {
         o.el.classList.add('cracked');
@@ -1987,11 +2316,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   }
 
   async function afterMove() {
-    if (goalsDone()) return stageClear();
+    if (!stage.endless && goalsDone()) return stageClear();
     movesUsed++;
     await sweatSpread();
+    await beltShift();
+    if (!stage.endless && goalsDone()) return stageClear();
     await bossAttack();
-    if (moves <= 0) return stageFail();
+    if (stage.endless) { endlessBonus(); await endlessDrop(); }
+    if (moves <= 0) return stage.endless ? endlessEnd() : stageFail();
     if (!anySpecial() && !findMove(typesOf())) await shuffle();
     busy = false;
     scheduleHint();
@@ -2000,6 +2332,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // 汗：1手のあいだに1つも拭かなかったら、となりのマスに1つ広がる
   async function sweatSpread() {
     if (sweatCleared) { sweatCleared = false; return; }
+    if (countObs('sweat') >= 14) return;
     const cands = [];
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
       if (obs[r][c]?.kind !== 'sweat') continue;
@@ -2010,21 +2343,140 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     }
     if (!cands.length) return;
     const [y, x] = cands[Math.floor(Math.random() * cands.length)];
-    const tile = grid[y][x];
-    tile.el.classList.add('pop');
-    setTimeout(() => tile.el.remove(), D.pop + 10);
-    grid[y][x] = null;
-    const o = makeObs('sweat', y, x);
-    o.el.classList.add('born');
-    goals.sweat = (goals.sweat || 0) + 1;
-    if (!$('goal-sweat')) renderGoals(); else updateGoal('sweat');
+    toObstacle(y, x, 'sweat');
+    if (sweatGoal) {
+      goals.sweat = (goals.sweat || 0) + 1;
+      if (!$('goal-sweat')) renderGoals(); else updateGoal('sweat');
+    }
     SFX.drip();
     toast('汗が<em>広がった</em>');
     await sleep(380);
   }
 
   // コーチの喝：5手ごとに、アイテム1つをロッカーに閉じこめる
+  function countObs(kind) { let n = 0; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (obs[r][c]?.kind === kind) n++; return n; }
+  function toObstacle(y, x, kind) {
+    const tile = grid[y][x];
+    if (tile) { tile.el.classList.add('pop'); setTimeout(() => tile.el.remove(), D.pop + 10); grid[y][x] = null; }
+    const o = makeObs(kind, y, x);
+    o.el.classList.add('born');
+    return o;
+  }
+  function plainTiles() {
+    const pool = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const t = grid[r][c];
+      if (t && t.t >= 0 && !t.sp && !isLocked(r, c) && !belts[r][c]) pool.push([r, c]);
+    }
+    return pool;
+  }
+
+  // ルームランナー：1手ごとに、流れる列のアイテムが1マス進む（端まで行くと反対側から出てくる）
+  async function beltShift() {
+    let moved = false;
+    for (let r = 0; r < N; r++) {
+      let c = 0;
+      while (c < N) {
+        const dir = belts[r][c];
+        if (!dir) { c++; continue; }
+        const seg = [];
+        while (c < N && belts[r][c] === dir && grid[r][c] && !obs[r][c] && !isLocked(r, c)) { seg.push(c); c++; }
+        if (!seg.length) { c++; continue; }
+        if (seg.length < 2) continue;
+        const tiles = seg.map(x => grid[r][x]);
+        const n = seg.length;
+        tiles.forEach((t, i) => {
+          const to = dir > 0 ? (i + 1) % n : (i - 1 + n) % n;
+          grid[r][seg[to]] = t;
+          const wrapped = dir > 0 ? i === n - 1 : i === 0;
+          if (wrapped) {
+            t.el.style.transition = 'none';
+            place(t, r, seg[to]);
+            t.el.classList.remove('wrapin'); t.el.offsetWidth; t.el.classList.add('wrapin');
+            setTimeout(() => (t.el.style.transition = ''), 40);
+          } else {
+            t.el.classList.add('swap');
+            place(t, r, seg[to]);
+            setTimeout(() => t.el.classList.remove('swap'), D.swap + 30);
+          }
+        });
+        moved = true;
+      }
+    }
+    if (!moved) return;
+    SFX.belt();
+    await sleep(D.swap + 80);
+    if (hasMatch(typesOf())) { pendingNote = '<em>ルームランナー！</em>'; await resolve(new Set(), [], true); }
+  }
+
+  // エンドレス：重量に応じて手数が増える／6手ごとに重りが追加される
+  function endlessBonus() {
+    let got = 0;
+    while (score >= endless.next) { moves += 5; got += 5; endless.n++; endless.step += 300; endless.next += endless.step; }
+    if (got) { SFX.spawn(); toast(`<em>セット追加！</em><br><small>手数+${got}</small>`); }
+    renderHud();
+  }
+  async function endlessDrop() {
+    if (movesUsed % 6 !== 0) return;
+    const pool = plainTiles();
+    const kinds = ['box', 'box'];
+    if (movesUsed >= 30) kinds.push('tire');
+    if (movesUsed >= 60) kinds.push('sweat');
+    const n = Math.min(1 + Math.floor(movesUsed / 30), 4);
+    for (let i = 0; i < n && pool.length; i++) {
+      const [r, c] = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      toObstacle(r, c, kinds[Math.floor(Math.random() * kinds.length)]);
+    }
+    SFX.box();
+    toast('<em>重り追加！</em>');
+    await sleep(380);
+  }
+  async function endlessEnd() {
+    busy = true;
+    BGM.stop();
+    clearHint();
+    const best = progress.stats.endlessBest || 0;
+    const rec = score > best;
+    statMax('endlessBest', score);
+    const earned = Math.floor(score / 2);
+    progress.kg = (progress.kg || 0) + earned;
+    stat('kgTotal', score);
+    save();
+    if (rec) SFX.clear(); else SFX.fail();
+    await sleep(500);
+    showOverlay(
+      `${kinCard(rec ? 'cheer' : 'grit', rec ? '自己ベスト更新だ！すごいぞ！' : 'いいセットだった！次はベスト更新だ')}
+       <div class="big ${rec ? 'good' : ''}">${rec ? '自己ベスト更新！' : 'エンドレス終了'}</div>
+       <p>総挙上量 <b style="color:var(--chalk);font-size:1.2rem">${score.toLocaleString()} kg</b><br>${movesUsed}手・自己ベスト ${Math.max(best, score).toLocaleString()} kg</p>
+       <p>挙げた重量の半分 +${earned.toLocaleString()} kg を貯めました</p>`,
+      [
+        { label: 'メニュー', sub: true, fn: showMenu },
+        { label: 'もう一度', fn: startEndless }
+      ]
+    );
+    setTimeout(checkAch, 1200);
+  }
+  function startEndless() { startStage(-1, endlessStage()); }
+  $('btnEndless').addEventListener('click', () => { if (!$('overlay')) { SFX.select(); startEndless(); } });
+
+  // コーチの技：「喝！」でロッカーに閉じこめる／汗をまき散らす
   async function bossAttack() {
+    if (bossObj && moves > 0 && stage.bossSkill === 'sweat') {
+      if (movesUsed % 4 !== 0 || countObs('sweat') >= 10) return;
+      const pool = plainTiles();
+      if (!pool.length) return;
+      bossObj.el.classList.remove('angry'); bossObj.el.offsetWidth; bossObj.el.classList.add('angry');
+      SFX.whistle();
+      toast('コーチが<em>汗をまき散らした！</em>');
+      await sleep(420);
+      for (let i = 0; i < 2 && pool.length; i++) {
+        const [r, c] = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        toObstacle(r, c, 'sweat');
+      }
+      SFX.drip(); setTimeout(() => SFX.drip(), 120);
+      await sleep(380);
+      return;
+    }
     if (!bossObj || movesUsed % 5 !== 0 || moves <= 0) return;
     const pool = [];
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
@@ -2086,7 +2538,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         toast(chain >= 2 ? `${chain}連鎖 <em>+${gain}kg</em><br><small>${cheer}</small>` : `<em>+${gain}kg</em>`);
       }
 
-      spawns.forEach(s => setSpecial(tileAt(s.k), s.sp));
+      spawns.forEach(s => { setSpecial(tileAt(s.k), s.sp); if (s.sp === 'db') stat('dbMade'); if (s.sp === 'color') stat('colorMade'); });
       if (spawns.length) SFX.spawn();
       damage(hits, strong);
       let unlocked = false;
@@ -2106,6 +2558,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       SFX.land();
       await sleep(40);
     }
+    statMax('maxChain', chain);
     if (reward) {
       const sp = chain >= 7 ? 'color' : chain >= 5 ? 'bomb' : chain >= 3 ? (Math.random() < 0.5 ? 'h' : 'v') : null;
       if (sp) {
@@ -2230,7 +2683,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   });
   board.addEventListener('pointercancel', () => { start = null; });
 
-  $('retry').addEventListener('click', () => startStage(stageIdx));
+  $('retry').addEventListener('click', () => (stage && stage.endless ? startEndless() : startStage(stageIdx)));
   $('toMenu').addEventListener('click', showMenu);
   $('help').addEventListener('click', () => { if (!$('overlay')) showGuide(); });
   showMenu();
